@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See upcoming gigs from every Mars Music Hub band, with Google Maps links and band filters.">
+  <title>Upcoming Gigs | Mars Music Hub</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Mars Music Hub home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="5" fill="#F2C230"/>
+            <path d="M10 32h10M44 32h10M32 10v10M32 44v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 20c6-2 10 2 16 2s10-4 16-2" stroke="#F2C230" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 38c8 4 14-2 18-2s10 6 18 2" stroke="#1F9D55" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">MARS <span class="brand-accent">MUSIC HUB</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="about.html">About the Bands</a></li>
+          <li><a class="nav-link" href="gallery.html">Gallery &amp; Music</a></li>
+          <li><a class="nav-link active" href="gigs.html" aria-current="page">Upcoming Gigs</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link nav-link-cta" href="book.html">Book a Band</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero-compact" aria-labelledby="gigs-page-title">
+      <div class="container page-hero-inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>On the calendar</span></p>
+          <h1 class="page-title" id="gigs-page-title">Upcoming <span class="text-accent">Gigs</span></h1>
+          <p class="page-lead">Pick a band or see the whole roster. Every show has a venue, a time and a map link so you can find us easy.</p>
+        </div>
+        <div class="page-hero-mark" aria-hidden="true"><span class="page-hero-ring"></span><span class="page-hero-word">SEE&nbsp;YOU&nbsp;THERE</span></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gigs-list-heading">
+      <div class="container">
+        <div class="gigs-toolbar">
+          <div class="gigs-toolbar-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Live dates</span></p>
+            <h2 class="section-title" id="gigs-list-heading">Where we&rsquo;re <span class="text-accent">playing.</span></h2>
+            <div class="list-meta">
+              <span id="gigs-count" class="list-count" aria-live="polite"></span>
+              <span id="gigs-status" class="list-status" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="gigs-controls">
+            <div class="field">
+              <label class="field-label" for="gig-band-filter">Filter by band</label>
+              <select class="field-input" id="gig-band-filter"><option value="">All bands</option></select>
+            </div>
+            <div class="filter-tabs" role="group" aria-label="Filter gigs by date">
+              <button type="button" class="filter-tab active" data-filter="upcoming" aria-pressed="true">Upcoming</button>
+              <button type="button" class="filter-tab" data-filter="all" aria-pressed="false">All shows</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-small" id="refresh-gigs-btn">Refresh</button>
+          </div>
+        </div>
+
+        <div id="gigs-list" class="gigs-list" aria-live="polite">
+          <div class="gallery-loading"><span class="spinner" aria-hidden="true"></span><p>Loading gigs&hellip;</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="gigs-cta-heading">
+      <div class="container cta-banner-inner">
+        <p class="eyebrow eyebrow-center"><span class="eyebrow-line" aria-hidden="true"></span><span>Want us at your place?</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+        <h2 class="section-title" id="gigs-cta-heading">Bring the band to <span class="text-accent">your stage.</span></h2>
+        <p class="section-lead">Send a booking request and we&rsquo;ll get back to you about the date.</p>
+        <div class="hero-actions hero-actions-center">
+          <a class="btn btn-primary" href="book.html">Book a Band</a>
+          <a class="btn btn-outline" href="contact.html">Contact the Hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">MARS <span class="text-accent">MUSIC HUB</span></p>
+        <p class="footer-tagline">Feel the beat. Live the music.</p>
+        <p class="footer-note" style="margin-top:14px; max-width:28ch;">Roots, dub and reggae for venues, parties and events.</p>
+      </div>
+      <div class="footer-nav">
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About the Bands</a></li>
+          <li><a href="gallery.html">Gallery &amp; Music</a></li>
+          <li><a href="book.html">Book a Band</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-heading">Contact</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bookings@marsmusichub.com">bookings@marsmusichub.com</a></li>
+          <li><span>+1 (555) 014-MARS</span></li>
+          <li><span>Mars, PA, USA</span></li>
+        </ul>
+        <p class="footer-note">Booking requests are not confirmed until you hear from us.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> Mars Music Hub. All rights reserved.</p>
+      <a class="footer-admin-link" href="admin.html">Admin</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/bands.js"></script>
+  <script src="js/gigs.js"></script>
+</body>
+</html>

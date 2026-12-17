@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the bands of Mars Music Hub - local roots reggae, dub and reggae fusion acts with their own sound and story.">
+  <title>About the Bands | Mars Music Hub</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Mars Music Hub home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="5" fill="#F2C230"/>
+            <path d="M10 32h10M44 32h10M32 10v10M32 44v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 20c6-2 10 2 16 2s10-4 16-2" stroke="#F2C230" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 38c8 4 14-2 18-2s10 6 18 2" stroke="#1F9D55" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">MARS <span class="brand-accent">MUSIC HUB</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link active" href="about.html" aria-current="page">About the Bands</a></li>
+          <li><a class="nav-link" href="gallery.html">Gallery &amp; Music</a></li>
+          <li><a class="nav-link" href="gigs.html">Upcoming Gigs</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link nav-link-cta" href="book.html">Book a Band</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="about-page-title">
+      <div class="container page-hero-inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>About the hub</span></p>
+          <h1 class="page-title" id="about-page-title">One hub. <span class="text-accent">Three ways to move a room.</span></h1>
+          <p class="page-lead">Mars Music Hub is a home for local players, not a one-size-fits-all act. Browse the roster, pick a sound, and read the story behind the band you want at your event.</p>
+        </div>
+        <div class="page-hero-mark" aria-hidden="true">
+          <span class="page-hero-ring"></span>
+          <span class="page-hero-word">LIVE&nbsp;/&nbsp;LOCAL&nbsp;/&nbsp;LOUD</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="band-detail-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Band profile</span></p>
+            <h2 class="section-title" id="band-detail-heading">Get to know <span class="text-accent">the act.</span></h2>
+          </div>
+          <div class="field band-picker">
+            <label class="field-label" for="about-band-select">Choose a band</label>
+            <select class="field-input" id="about-band-select" aria-label="Choose a band to read about"></select>
+          </div>
+        </div>
+        <div id="band-detail" class="band-detail" aria-live="polite">
+          <div class="gallery-loading"><span class="spinner" aria-hidden="true"></span><p>Loading band details&hellip;</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="all-bands-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>The full lineup</span></p>
+            <h2 class="section-title" id="all-bands-heading">Every band <span class="text-accent">in the hub.</span></h2>
+            <p class="section-lead section-lead-left">Each band keeps its own gigs, gallery photos and booking dates. Follow a link to see just that act.</p>
+          </div>
+        </div>
+        <div id="about-band-roster" class="band-roster" aria-live="polite">
+          <div class="gallery-loading"><span class="spinner" aria-hidden="true"></span><p>Loading the lineup&hellip;</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="hub-story-heading">
+      <div class="container split">
+        <div class="split-media">
+          <div class="poster-frame">
+            <div class="poster-inner">
+              <div class="poster-top">
+                <span class="poster-label">EST. IN MARS</span>
+                <span class="poster-label poster-label-accent">LOCAL SOUND</span>
+              </div>
+              <div class="poster-center">
+                <p class="poster-kicker">The sound of</p>
+                <p class="poster-title">MARS</p>
+                <p class="poster-sub">MUSIC HUB</p>
+              </div>
+              <div class="poster-bottom">
+                <span class="poster-line" aria-hidden="true"></span>
+                <span class="poster-tag">Roots &bull; Dub &bull; Soul</span>
+                <span class="poster-line" aria-hidden="true"></span>
+              </div>
+              <div class="poster-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="split-content">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>How it started</span></p>
+          <h2 class="section-title" id="hub-story-heading">Built by players. <span class="text-accent">Run for the crowd.</span></h2>
+          <p class="lead-text">It started with one house band and a habit of turning any room into a dance floor. As more local acts came through the door, the hub grew &mdash; but the rule stayed the same: play honest, keep it tight, and leave the crowd wanting one more.</p>
+          <p class="body-text">Today the roster covers roots reggae, tape-delay dub and brighter reggae fusion. Different lineups, same promise: a real live show, clear communication, and no surprises on the night.</p>
+          <a class="btn btn-primary" href="book.html">Book a Band</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">MARS <span class="text-accent">MUSIC HUB</span></p>
+        <p class="footer-tagline">Feel the beat. Live the music.</p>
+        <p class="footer-note" style="margin-top:14px; max-width:28ch;">A home for local live bands.</p>
+      </div>
+      <div class="footer-nav">
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery &amp; Music</a></li>
+          <li><a href="gigs.html">Upcoming Gigs</a></li>
+          <li><a href="book.html">Book a Band</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-heading">Contact</p>
+        <ul class="footer-links">
+          <li><a href="mailto:bookings@marsmusichub.com">bookings@marsmusichub.com</a></li>
+          <li><span>+1 (555) 014-MARS</span></li>
+          <li><span>Mars, PA, USA</span></li>
+        </ul>
+        <p class="footer-note">Booking requests are not confirmed until you hear from us.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> Mars Music Hub. All rights reserved.</p>
+      <a class="footer-admin-link" href="admin.html">Admin</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/bands.js"></script>
+</body>
+</html>

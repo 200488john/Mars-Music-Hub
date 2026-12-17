@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mars Music Hub admin - manage bands, bookings, gigs, and gallery.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Mars Music Hub</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Mars Music Hub home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="5" fill="#F2C230"/>
+            <path d="M10 32h10M44 32h10M32 10v10M32 44v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 20c6-2 10 2 16 2s10-4 16-2" stroke="#F2C230" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 38c8 4 14-2 18-2s10 6 18 2" stroke="#1F9D55" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">MARS <span class="brand-accent">MUSIC HUB</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="about.html">About the Bands</a></li>
+          <li><a class="nav-link" href="gallery.html">Gallery &amp; Music</a></li>
+          <li><a class="nav-link" href="gigs.html">Upcoming Gigs</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link nav-link-cta" href="book.html">Book a Band</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main">
+    <div class="container">
+      <div class="admin-page-header">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Hub control room</span></p>
+          <h1 class="page-title admin-page-title">Admin <span class="text-accent">Dashboard</span></h1>
+          <p class="page-lead admin-page-lead">Manage the roster, booking requests, gigs, and gallery photos.</p>
+        </div>
+      </div>
+
+      <div id="admin-config-warning" class="admin-config-warning" style="display:none;"></div>
+
+      <!-- LOGIN PANEL -->
+      <section class="admin-panel" id="admin-login-panel" aria-labelledby="login-heading">
+        <div class="admin-panel-inner admin-login-card">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Secure access</span></p>
+          <h2 class="section-title admin-section-title" id="login-heading">Admin <span class="text-accent">login</span></h2>
+          <p class="body-text" style="margin-bottom:20px;">Sign in with your admin email and password. The default login is in · <code>mars_music_hub.sql</code> (admin@marsmusichub.com / MarsAdmin123!).</p>
+          <div id="login-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></div>
+          <form id="login-form" class="admin-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="login-email">Email</label>
+              <input class="field-input" type="email" id="login-email" name="email" autocomplete="email" required placeholder="admin@example.com">
+            </div>
+            <div class="field">
+              <label class="field-label" for="login-password">Password</label>
+              <input class="field-input" type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="Your password">
+            </div>
+            <button type="submit" class="btn btn-primary" id="login-btn"><span class="btn-label">Sign in</span></button>
+          </form>
+          <p class="admin-login-note">Forgot your password? Reset it in phpMyAdmin (table · <code>admins</code>, field · <code>password_hash</code>) &mdash; see README.md.</p>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <div id="admin-dashboard" class="admin-dashboard" style="display:none;">
+        <div class="admin-topbar">
+          <div class="admin-topbar-left">
+            <p class="admin-signed-in-label">Signed in as</p>
+            <p class="admin-signed-in-email" id="admin-user-email"></p>
+          </div>
+          <div class="admin-topbar-right">
+            <span class="admin-live-badge" id="admin-live-badge" title="Realtime status">
+              <span class="admin-live-dot" id="admin-live-dot"></span>
+              <span id="admin-live-text">Connecting&hellip;</span>
+            </span>
+            <button type="button" class="btn btn-outline btn-small" id="logout-btn">Sign out</button>
+          </div>
+        </div>
+
+        <div id="admin-global-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- BANDS -->
+        <section class="admin-panel" aria-labelledby="manage-bands-heading">
+          <div class="admin-panel-header">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>The roster</span></p>
+              <h2 class="section-title admin-section-title" id="manage-bands-heading">Manage <span class="text-accent">bands</span></h2>
+              <p class="admin-panel-sub">Add, edit or deactivate acts. Deleting moves their gigs, photos and bookings to another active band.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-small" id="refresh-bands-btn">Refresh</button>
+          </div>
+
+          <div class="admin-split">
+            <div class="admin-form-wrap">
+              <h3 class="admin-subheading">Band details</h3>
+              <div id="band-form-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></div>
+              <form id="band-form" class="admin-form" novalidate>
+                <input type="hidden" id="band-id" name="id" value="">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="band-name">Band name <span class="req">*</span></label>
+                    <input class="field-input" type="text" id="band-name" maxlength="120" required placeholder="e.g. Dub Side Collective">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="band-slug">Band URL <span class="field-optional">(auto if blank)</span></label>
+                    <input class="field-input" type="text" id="band-slug" maxlength="120" placeholder="dub-side-collective">
+                    <p class="field-hint">Lowercase letters, numbers and hyphens only.</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="band-genre">Style / genre</label>
+                  <input class="field-input" type="text" id="band-genre" maxlength="120" placeholder="e.g. Roots reggae + groove">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="band-short">Short description</label>
+                  <input class="field-input" type="text" id="band-short" maxlength="500" placeholder="One line for the roster">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="band-bio">Bio</label>
+                  <textarea class="field-input field-textarea" id="band-bio" rows="4" maxlength="2000" placeholder="Tell the story of this act..."></textarea>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="band-email">Booking email</label>
+                    <input class="field-input" type="email" id="band-email" maxlength="190" placeholder="bookings@example.com">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="band-phone">Phone</label>
+                    <input class="field-input" type="tel" id="band-phone" maxlength="30" placeholder="+1 (555) 000-0000">
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="band-location">Based in</label>
+                    <input class="field-input" type="text" id="band-location" maxlength="120" placeholder="Mars, PA, USA">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="band-image">Photo filename <span class="field-optional">(optional)</span></label>
+                    <input class="field-input" type="text" id="band-image" maxlength="255" placeholder="20260101-120000-abc.jpg">
+                    <p class="field-hint">A file already in · <code>uploads/gallery/</code>.</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="band-instagram">Instagram URL</label>
+                  <input class="field-input" type="url" id="band-instagram" maxlength="500" placeholder="https://instagram.com/...">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="band-facebook">Facebook URL</label>
+                  <input class="field-input" type="url" id="band-facebook" maxlength="500" placeholder="https://facebook.com/...">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="band-youtube">YouTube URL</label>
+                  <input class="field-input" type="url" id="band-youtube" maxlength="500" placeholder="https://youtube.com/...">
+                </div>
+                <div class="checkbox-field">
+                  <input type="checkbox" id="band-active" checked>
+                  <label for="band-active">Active (show this band on the public site)</label>
+                </div>
+                <div class="admin-form-actions">
+                  <button type="submit" class="btn btn-primary" id="band-submit-btn"><span class="btn-label">Add band</span></button>
+                  <button type="button" class="btn btn-outline btn-small" id="band-reset-btn">Clear form</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-list-wrap">
+              <div class="admin-list-header">
+                <h3 class="admin-subheading">Current bands</h3>
+                <span class="admin-list-hint">Use Edit to change details.</span>
+              </div>
+              <div id="band-list" class="admin-band-list" aria-live="polite">
+                <div class="gallery-loading"><span class="spinner" aria-hidden="true"></span><p>Loading bands&hellip;</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKINGS -->
+        <section class="admin-panel" aria-labelledby="bookings-heading">
+          <div class="admin-panel-header">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Inbox</span></p>
+              <h2 class="section-title admin-section-title" id="bookings-heading">Booking <span class="text-accent">requests</span></h2>
+              <p class="admin-panel-sub">New requests appear here live. Confirming blocks that date for that band only.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-small" id="refresh-bookings-btn">Refresh</button>
+          </div>
+
+          <div class="admin-stats" id="booking-stats">
+            <div class="admin-stat"><span class="admin-stat-num" id="stat-pending">0</span><span class="admin-stat-label">Pending</span></div>
+            <div class="admin-stat"><span class="admin-stat-num" id="stat-confirmed">0</span><span class="admin-stat-label">Confirmed</span></div>
+            <div class="admin-stat"><span class="admin-stat-num" id="stat-declined">0</span><span class="admin-stat-label">Declined</span></div>
+            <div class="admin-stat"><span class="admin-stat-num" id="stat-total">0</span><span class="admin-stat-label">Total</span></div>
+          </div>
+
+          <div class="admin-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Filter bookings">
+              <button type="button" class="filter-tab active" data-booking-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-tab" data-booking-filter="pending" aria-pressed="false">Pending</button>
+              <button type="button" class="filter-tab" data-booking-filter="confirmed" aria-pressed="false">Confirmed</button>
+              <button type="button" class="filter-tab" data-booking-filter="declined" aria-pressed="false">Declined</button>
+            </div>
+          </div>
+
+          <div id="bookings-list" class="admin-bookings-list" aria-live="polite">
+            <div class="gallery-loading"><span class="spinner" aria-hidden="true"></span><p>Loading bookings&hellip;</p></div>
+          </div>
+        </section>
+
+        <!-- GIGS -->
+        <section class="admin-panel" aria-labelledby="manage-gigs-heading">
+          <div class="admin-panel-header">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Live dates</span></p>
+              <h2 class="section-title admin-section-title" id="manage-gigs-heading">Manage <span class="text-accent">gigs</span></h2>
+              <p class="admin-panel-sub">Add a show for any band. It appears on the public Gigs page automatically.</p>
+            </div>
+          </div>
+
+          <div class="admin-split">
+            <div class="admin-form-wrap">
+              <h3 class="admin-subheading">Add a gig</h3>
+              <div id="gig-form-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></div>
+              <form id="gig-form" class="admin-form" novalidate>
+                <div class="field">
+                  <label class="field-label" for="gig-band">Band <span class="req">*</span></label>
+                  <select class="field-input" id="gig-band" required></select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gig-title">Show title <span class="req">*</span></label>
+                  <input class="field-input" type="text" id="gig-title" required maxlength="120" placeholder="e.g. Friday Night Live">
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="gig-date">Date <span class="req">*</span></label>
+                    <input class="field-input" type="date" id="gig-date" required>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="gig-time">Start time <span class="field-optional">(optional)</span></label>
+                    <input class="field-input" type="time" id="gig-time">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gig-venue">Venue <span class="req">*</span></label>
+                  <input class="field-input" type="text" id="gig-venue" required maxlength="200" placeholder="Venue name">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gig-city">City <span class="field-optional">(optional)</span></label>
+                  <input class="field-input" type="text" id="gig-city" maxlength="120" placeholder="City, State">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gig-map-url">Google Maps link <span class="field-optional">(optional)</span></label>
+                  <input class="field-input" type="url" id="gig-map-url" maxlength="500" placeholder="https://maps.google.com/...">
+                  <p class="field-hint">Paste a Google Maps share link for the venue.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gig-ticket-url">Ticket / info link <span class="field-optional">(optional)</span></label>
+                  <input class="field-input" type="url" id="gig-ticket-url" maxlength="500" placeholder="https://...">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gig-notes">Notes <span class="field-optional">(optional)</span></label>
+                  <textarea class="field-input field-textarea" id="gig-notes" rows="3" maxlength="500" placeholder="e.g. Doors at 8pm, 21+"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="gig-submit-btn"><span class="btn-label">Add gig</span></button>
+              </form>
+            </div>
+
+            <div class="admin-list-wrap">
+              <div class="admin-list-header">
+                <h3 class="admin-subheading">Existing gigs</h3>
+                <button type="button" class="btn btn-outline btn-small" id="refresh-gigs-admin-btn">Refresh</button>
+              </div>
+              <div id="admin-gigs-list" class="admin-gigs-list" aria-live="polite">
+                <div class="gallery-loading"><span class="spinner" aria-hidden="true"></span><p>Loading gigs&hellip;</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="admin-panel" aria-labelledby="manage-gallery-heading">
+          <div class="admin-panel-header">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Photos</span></p>
+              <h2 class="section-title admin-section-title" id="manage-gallery-heading">Manage <span class="text-accent">gallery</span></h2>
+              <p class="admin-panel-sub">Upload a photo for any band. Supported: JPG, PNG, WebP, GIF (max 5 MB).</p>
+            </div>
+          </div>
+
+          <div class="admin-split">
+            <div class="admin-form-wrap">
+              <h3 class="admin-subheading">Upload a photo</h3>
+              <div id="gallery-form-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></div>
+              <form id="gallery-form" class="admin-form" novalidate>
+                <div class="field">
+                  <label class="field-label" for="gallery-band">Band <span class="req">*</span></label>
+                  <select class="field-input" id="gallery-band" required></select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gallery-image">Photo file <span class="req">*</span></label>
+                  <input class="field-input field-input-file" type="file" id="gallery-image" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                  <p class="field-hint">Max 5 MB. JPG, PNG, WebP, or GIF.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gallery-caption">Caption <span class="field-optional">(optional)</span></label>
+                  <input class="field-input" type="text" id="gallery-caption" maxlength="150" placeholder="e.g. Live at The Red Room">
+                </div>
+                <div class="upload-preview" id="upload-preview-wrap" style="display:none;">
+                  <p class="field-label">Preview</p>
+                  <img id="upload-preview" class="upload-preview-img" src="" alt="Selected photo preview">
+                </div>
+                <button type="submit" class="btn btn-primary" id="gallery-submit-btn"><span class="btn-label">Upload photo</span></button>
+              </form>
+            </div>
+
+            <div class="admin-list-wrap">
+              <div class="admin-list-header">
+                <h3 class="admin-subheading">Gallery photos</h3>
+                <button type="button" class="btn btn-outline btn-small" id="refresh-gallery-admin-btn">Refresh</button>
+              </div>
+              <div id="admin-gallery-list" class="admin-gallery-list" aria-live="polite">
+                <div class="gallery-loading"><span class="spinner" aria-hidden="true"></span><p>Loading photos&hellip;</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">MARS <span class="text-accent">MUSIC HUB</span></p>
+        <p class="footer-tagline">Feel the beat. Live the music.</p>
+        <p class="footer-note" style="margin-top:14px; max-width:28ch;">Admin tools for the whole roster.</p>
+      </div>
+      <div class="footer-nav">
+        <p class="footer-heading">Quick links</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gigs.html">Upcoming Gigs</a></li>
+          <li><a href="book.html">Book a Band</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-heading">Admin</p>
+        <p class="footer-note">This page is for hub administrators only.</p>
+        <a class="footer-admin-link" href="index.html" style="margin-top:10px; display:inline-block;">Back to site</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> Mars Music Hub. All rights reserved.</p>
+      <span class="footer-note">Secure admin area</span>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
